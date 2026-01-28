@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Care Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .chat-container {
+            width: 400px;
+            margin: 0 auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .messages {
+            height: 300px;
+            overflow-y: scroll;
+            margin-bottom: 10px;
+        }
+
+        .messages p {
+            margin: 5px 0;
+        }
+
+        .user {
+            text-align: right;
+            color: blue;
+        }
+
+        .bot {
+            text-align: left;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="chat-container">
+        <div class="messages" id="messages"></div>
+        <input type="text" id="message" placeholder="Type your message..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        async function sendMessage() {
+            const userMessage = document.getElementById("message").value;
+            const messageContainer = document.getElementById("messages");
+
+            // Display user message
+            const userMsgElem = document.createElement("p");
+            userMsgElem.className = "user";
+            userMsgElem.textContent = userMessage;
+            messageContainer.appendChild(userMsgElem);
+
+            // Clear the input field
+            document.getElementById("message").value = '';
+
+            // Send message to server
+            const response = await fetch("http://localhost:5000/chatbot", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ message: userMessage }),
+            });
+
+            const data = await response.json();
+            const botResponse = data.response;
+
+            // Display bot message
+            const botMsgElem = document.createElement("p");
+            botMsgElem.className = "bot";
+            botMsgElem.textContent = botResponse;
+            messageContainer.appendChild(botMsgElem);
+        }
+    </script>
+</body>
+
+</html>

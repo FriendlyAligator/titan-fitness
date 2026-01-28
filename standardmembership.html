@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Standard Membership</title>
+  <link rel="stylesheet" href="Style1.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Existing styles copied from basicmembership.html */
+    .profile-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 20px;
+      margin-top: 30px;
+    }
+
+    .profile-bar img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #e0ac1c;
+      margin-bottom: 10px;
+    }
+
+    .profile-bar .username {
+      font-size: 0.5 rem; /* This font size seems very small, check if intended */
+      color: #e0ac1c;
+      margin: 0;
+    }
+
+    .profile-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-left: 0;
+      padding-left: 10px;
+      position: absolute;
+      top: 30px;
+      left: 10px;
+      z-index: 10; /* Ensure profile is above other content if needed */
+    }
+
+    .profile-left img {
+      width: 75px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 70%; /* This will make it oval, maybe 50% for round? */
+      border: 3px solid #e0ac1c;
+      margin-bottom: 2px;
+    }
+
+    .profile-left .username {
+      font-size: 1.1rem;
+      color: #e0ac1c;
+      margin: 0;
+    }
+
+    /* Added style for login date/time */
+    .profile-left .login-info {
+        font-size: 0.8rem;
+        color: #ccc;
+        margin-top: 5px; /* Space below the username */
+    }
+
+
+    .membership-box {
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      /* Adjusted margin-top to shift the box upwards */
+      margin: 100px auto 40px auto; /* Increased top margin to push it down, then use negative margin if needed */
+      border-radius: 16px;
+      /* Existing box-shadow */
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4),
+                  /* Added yellow glow effect */
+                  0 0 20px rgba(224, 172, 28, 0.6); /* Yellow color with spread */
+      max-width: 800px; /* Increased max-width to accommodate exercise list and diet */
+      text-align: left;
+      backdrop-filter: blur(10px); /* Added blur for glassmorphic effect */
+      transition: box-shadow 0.3s ease; /* Add transition for hover effect */
+      /* Consider adding a negative top margin here if the above margin isn't enough */
+      /* margin-top: -50px; /* Example of negative margin to pull it up */
+    }
+
+    /* Optional: Enhance glow on hover */
+    .membership-box:hover {
+         box-shadow: 0 6px 20px rgba(0,0,0,0.4),
+                     0 0 30px rgba(224, 172, 28, 0.8); /* Brighter glow on hover */
+    }
+
+
+    .membership-box h2 {
+      color: #e0ac1c;
+      margin-bottom: 10px;
+      text-align: center; /* Center the main heading */
+    }
+
+    .membership-box p {
+      font-size: 1rem;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    .progress-tracking {
+      margin-bottom: 30px;
+      text-align: center; /* Center the progress tracking info */
+    }
+
+    .progress-bar {
+      width: 80%; /* Make progress bar a bit narrower than container */
+      height: 20px;
+      background: #444;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px auto; /* Center the progress bar */
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #e0ac1c;
+      transition: width 0.5s ease-in-out; /* Smooth transition for progress */
+    }
+
+    .exercise-section,
+    .diet-section { /* Apply common styles to both sections */
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separator line */
+    }
+
+    .exercise-section h3,
+    .diet-section h3 { /* Apply common styles to section headings */
+      color: #e0ac1c;
+      margin-bottom: 20px;
+      text-align: center; /* Center the section heading */
+      font-size: 1.8rem;
+    }
+
+    .exercise-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .exercise-item {
+      display: flex; /* Use flexbox for layout */
+      align-items: center; /* Vertically align items */
+      background-color: rgba(255, 255, 255, 0.08); /* Slightly lighter background for items */
+      border-radius: 8px;
+      margin-bottom: 15px;
+      padding: 15px;
+      transition: background-color 0.3s ease;
+      flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+    }
+
+    .exercise-item:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .exercise-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 20px;
+      flex-shrink: 0; /* Prevent image from shrinking */
+    }
+
+    .exercise-details {
+      flex-grow: 1; /* Allow details to take up remaining space */
+    }
+
+    .exercise-details h4 {
+      margin: 0 0 5px 0;
+      color: #eee;
+      font-size: 1.2rem;
+    }
+
+    .exercise-details p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .set-tracking {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+      flex-wrap: wrap; /* Allow sets to wrap */
+    }
+
+    .set {
+      width: 20px;
+      height: 20px;
+      background-color: #444; /* Incomplete set color */
+      border-radius: 4px;
+      margin-right: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .set.completed {
+      background-color: #e0ac1c; /* Completed set color */
+    }
+
+    /* Styles for the new Diet Section */
+    .diet-section h4 { /* Meal headings */
+        color: #ddd; /* Lighter color for meal headings */
+        margin-top: 15px;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.08); /* Subtle separator */
+        padding-bottom: 5px;
+    }
+
+    .diet-section ul {
+        list-style: disc; /* Use disc bullets for diet items */
+        padding-left: 20px; /* Add padding for bullets */
+        margin-bottom: 15px; /* Space after each meal list */
+    }
+
+    .diet-section ul li {
+        font-size: 1rem;
+        color: #ccc; /* Lighter text for diet items */
+        margin-bottom: 5px;
+    }
+
+
+    /* Responsive adjustments for exercise list and diet section */
+    @media (max-width: 600px) {
+        .membership-box {
+            padding: 30px 20px; /* Adjust padding */
+            margin-top: 80px; /* Adjust margin for smaller screens */
+        }
+        .exercise-item {
+            flex-direction: column; /* Stack image and details vertically */
+            align-items: flex-start; /* Align items to the start */
+        }
+        .exercise-image {
+            margin-right: 0;
+            margin-bottom: 15px; /* Add space below image */
+            width: 100%; /* Make image take full width */
+            height: auto; /* Adjust height automatically */
+        }
+        .exercise-details {
+            width: 100%; /* Make details take full width */
+        }
+        .set-tracking {
+            justify-content: center; /* Center sets when stacked */
+            width: 100%; /* Ensure set tracking takes full width */
+        }
+        .set {
+            width: 18px;
+            height: 18px;
+        }
+        .exercise-section h3,
+        .diet-section h3 {
+            font-size: 1.6rem;
+        }
+         .diet-section h4 {
+            font-size: 1rem; /* Adjust meal heading size */
+        }
+         .diet-section ul {
+            padding-left: 15px; /* Adjust padding for smaller screens */
+        }
+         .diet-section ul li {
+            font-size: 0.95rem; /* Adjust diet item font size */
+        }
+    }
+
+    @media (max-width: 400px) {
+        .membership-box {
+            padding: 25px 15px;
+             margin-top: 60px; /* Adjust margin for very small screens */
+        }
+        .exercise-section h3,
+        .diet-section h3 {
+            font-size: 1.4rem; /* Further adjust section heading size */
+        }
+        .exercise-details h4 {
+            font-size: 1.1rem;
+        }
+        .exercise-details p {
+            font-size: 0.9rem;
+        }
+        .set {
+            width: 16px;
+            height: 16px;
+            margin-right: 3px;
+        }
+         .diet-section h4 {
+            font-size: 0.95rem; /* Further adjust meal heading size */
+        }
+         .diet-section ul {
+            padding-left: 10px; /* Further adjust padding */
+        }
+         .diet-section ul li {
+            font-size: 0.9rem; /* Further adjust diet item font size */
+        }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="profile-left">
+      <img src="profile2.jpg" alt="Profile Photo" />
+      <h2 class="username">Jeet Bahadur Tamang</h2>
+      <p class="login-info">Last Login: <span id="login-datetime">Loading...</span></p>
+    </div>
+
+    <div class="membership-box">
+      <h2>60-Day Standard Membership Plan</h2>
+      <p>
+        Elevate your fitness journey with our 60-day Standard Membership. This plan
+        includes advanced exercises, personalized diet recommendations, and
+        progress tracking to help you achieve your goals faster.
+      </p>
+
+      <div class="progress-tracking">
+        <p><strong>Days Completed:</strong> 35</p>
+        <p><strong>Days Remaining:</strong> 25</p>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 58%;"></div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <h3>Today's Advanced Workout</h3>
+        <ul class="exercise-list">
+          <li class="exercise-item">
+            <img src="barbell.jpg" alt="Barbell Squats Exercise" class="exercise-image" />
+            <div class="exercise-details">
+              <h4>Barbell Squats</h4>
+              <p>5 Sets of 8-10 Reps</p>
+              <div class="set-tracking">
+                <div class="set completed"></div>
+                <div class="set completed"></div>
+                <div class="set completed"></div>
+                <div class="set completed"></div>
+                <div class="set"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="exercise-item">
+             <img src="deadlift.jpg" alt="Deadlift Exercise" class="exercise-image" />
+            <div class="exercise-details">
+              <h4>Deadlifts</h4>
+              <p>4 Sets of 6-8 Reps</p>
+              <div class="set-tracking">
+                 <div class="set completed"></div>
+                <div class="set completed"></div>
+                <div class="set completed"></div>
+                <div class="set"></div>
+              </div>
+            </div>
+          </li>
+
+           <li class="exercise-item">
+             <img src="bench.jpg" alt="Bench Press Exercise" class="exercise-image" />
+            <div class="exercise-details">
+              <h4>Bench Press</h4>
+              <p>4 Sets of 8-10 Reps</p>
+              <div class="set-tracking">
+                 <div class="set completed"></div>
+                <div class="set completed"></div>
+                <div class="set"></div>
+                <div class="set"></div>
+              </div>
+            </div>
+          </li>
+
+           <li class="exercise-item">
+             <img src="pullup.jpg" alt="Pull-ups Exercise" class="exercise-image" />
+            <div class="exercise-details">
+              <h4>Pull-ups</h4>
+              <p>3 Sets to Failure</p>
+              <div class="set-tracking">
+                 <div class="set completed"></div>
+                <div class="set"></div>
+                <div class="set"></div>
+              </div>
+            </div>
+          </li>
+
+          </ul>
+      </div>
+
+      <div class="diet-section">
+        <h3>Personalized Diet Plan</h3>
+
+        <h4>Breakfast</h4>
+        <ul>
+            <li>Protein smoothie with whey protein, spinach, banana, and almond milk</li>
+            <li>Whole-wheat pancakes with cottage cheese and berries</li>
+            <li>Smoked salmon and avocado on whole-grain toast</li>
+        </ul>
+
+        <h4>Lunch</h4>
+        <ul>
+            <li>Large chicken breast salad with quinoa and mixed vegetables</li>
+            <li>Tuna steak with sweet potato and asparagus</li>
+            <li>Beef and broccoli stir-fry with brown rice</li>
+        </ul>
+
+        <h4>Dinner</h4>
+        <ul>
+            <li>Grilled lean steak with roasted Brussels sprouts and a side salad</li>
+            <li>Baked cod with lemon-herb seasoning, quinoa, and green beans</li>
+            <li>Chicken or lentil curry with a small portion of brown rice</li>
+        </ul>
+
+        <h4>Snacks</h4>
+        <ul>
+            <li>Hard-boiled eggs</li>
+            <li>Cottage cheese with pineapple</li>
+            <li>Rice cakes with avocado and a sprinkle of seeds</li>
+            <li>Beef jerky (lean)</li>
+        </ul>
+      </div>
+      </div>
+
+  </div>
+
+  <script>
+    // Get the span element where the time will be displayed
+    const loginDateTimeSpan = document.getElementById('login-datetime');
+
+    // In a real application, this timestamp would be the actual login time
+    // received from the server. For this example, we'll use the time the page loads.
+    const loginTimestamp = new Date().getTime(); // Get current timestamp in milliseconds
+
+    // Function to update the time display
+    function updateLoginTime() {
+      const now = new Date();
+      const hours = now.getHours().toString().padStart(2, '0');
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const seconds = now.getSeconds().toString().padStart(2, '0');
+      const year = now.getFullYear();
+      const month = (now.getMonth() + 1).toString().padStart(2, '0'); // Month is 0-indexed
+      const day = now.getDate().toString().padStart(2, '0');
+
+      // Format the date and time
+      const formattedDateTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+
+      // Update the content of the span
+      loginDateTimeSpan.textContent = formattedDateTime;
+    }
+
+    // Update the time immediately when the page loads
+    updateLoginTime();
+
+    // Update the time every second
+    setInterval(updateLoginTime, 1000); // 1000 milliseconds = 1 second
+
+  </script>
+
+</body>
+</html>

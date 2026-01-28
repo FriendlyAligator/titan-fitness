@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titan Fitness - Home of the Mighty</title>
+  <link rel="stylesheet" href="Style1.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+  <style>
+    /* Styles for the hero section with a static background image */
+    .hero {
+      position: relative; /* Needed for absolute positioning of the overlay */
+      overflow: hidden; /* Hide any overflow */
+      /* Restored background-image */
+      background-image: url('greek7.jpg'); /* Using the original image name */
+      background-size: cover; /* Cover the entire section */
+      background-position: center; /* Center the background image */
+      background-repeat: no-repeat; /* Prevent image repetition */
+      background-color: #1a1a1a; /* Fallback background color */
+      height: 100vh; /* Ensure hero section takes full viewport height */
+      display: flex; /* Use flexbox to center content */
+      justify-content: center; /* Center content horizontally */
+      align-items: center; /* Center content vertically */
+      text-align: center; /* Center text within the container */
+      color: #fff; /* Ensure text is visible */
+      padding: 100px 20px; /* Example padding, adjust as needed */
+    }
+
+    /* Removed specific styles for the video background */
+    /* .hero video { ... } */
+
+    /* Ensure content is above the overlay */
+    .hero .container {
+      position: relative;
+      z-index: 1; /* Keep content above the overlay */
+      /* Existing padding and text alignment are handled by .hero */
+    }
+
+    /* Add an overlay to make text more readable over the background image */
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+        z-index: 0; /* Place overlay between background and content */
+    }
+
+    /* Responsive adjustments for the hero section */
+    @media (max-width: 768px) {
+        .hero {
+             padding: 80px 15px; /* Adjust padding for smaller screens */
+        }
+    }
+
+     @media (max-width: 480px) {
+        .hero {
+            padding: 60px 10px; /* Further adjust padding for very small screens */
+        }
+    }
+
+
+    /* --- Footer Styles --- */
+    footer {
+        background-color: rgba(22, 17, 17, 0.9); /* Match header background */
+        color: #ccc; /* Lighter text color */
+        padding: 30px 20px; /* Padding inside the footer */
+        text-align: center; /* Center align content by default */
+        font-size: 0.9rem;
+        margin-top: 8+px; /* Space above the footer */
+    }
+
+    .footer-content {
+        display: flex;
+        flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+        justify-content: space-between; /* Distribute space between items */
+        max-width: 1200px; /* Increased max-width for footer content */
+        margin: 0 auto; /* Center the footer content */
+    }
+
+    .footer-section {
+        margin: 15px 20px; /* Margin around each section */
+        flex: 1; /* Allow sections to grow and take equal space */
+        min-width: 200px; /* Minimum width for sections before wrapping */
+        text-align: left; /* Align text left within sections */
+    }
+
+    .footer-section h4 {
+        color: #e0ac1c; /* Highlight color for headings */
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+    }
+
+    .footer-section p,
+    .footer-section address,
+    .footer-section ul {
+        margin-bottom: 10px;
+        color: #bbb; /* Slightly lighter text */
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-section ul li {
+        margin-bottom: 5px;
+    }
+
+    .footer-section a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+        color: #e0ac1c; /* Highlight color on hover */
+    }
+
+    /* Style for the Google Map iframe container */
+    .footer-map {
+        flex: 1; /* Allow map section to grow and take equal space */
+        min-width: 280px; /* Minimum width for the map section */
+        margin: 15px 20px;
+        text-align: center; /* Center map on smaller screens */
+    }
+
+    .footer-map h4 {
+         color: #e0ac1c; /* Highlight color for heading */
+         margin-bottom: 10px;
+         font-size: 1.1rem;
+    }
+
+    .footer-map iframe {
+        width: 135%; /* Make iframe responsive */
+        height: 270px; /* Height for the map - Adjusted for a balanced professional size */
+        border: 0; /* Remove default iframe border */
+        border-radius: 8px; /* Rounded corners for the map */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+    }
+
+    .footer-bottom {
+        /* Reduced margin-top and padding-top for a smaller size */
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separator line */
+        font-size: 0.85rem; /* Keep font size the same or slightly reduce if needed */
+        color: #aaa;
+    }
+
+    /* Responsive adjustments for footer */
+    @media (max-width: 768px) {
+        .footer-content {
+            flex-direction: column; /* Stack sections vertically */
+            align-items: center; /* Center align sections */
+        }
+        .footer-section,
+        .footer-map { /* Apply stacking and centering to all sections */
+            margin: 15px 0; /* Adjust margin when stacked */
+            text-align: center; /* Center text when stacked */
+            min-width: 100%; /* Allow sections to take full width */
+        }
+         .footer-section ul {
+            padding-left: 0; /* Remove left padding for centered lists */
+        }
+         .footer-map iframe {
+            height: 220px; /* Adjust map height on tablets */
+         }
+    }
+
+     @media (max-width: 480px) {
+         .footer-map iframe {
+            height: 180px; /* Adjust map height on mobile */
+         }
+     }
+
+      /* Style for the logo image in the header */
+     .logo img {
+         height: 58px; /* Adjust height as needed */
+         vertical-align: middle; /* Align image vertically with text */
+         margin-right: 5px; /* Space between logo and text */
+     }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+        <img src="logo.png" alt="Titan Fitness Logo">
+        Titan Fitness
+    </div>
+    <nav class="navbar">
+      <button class="menu-toggle" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#home" class="active-link">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#membership">Membership</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Welcome to Titan Fitness</h2>
+      <p>Your journey to strength begins here! Transform into your own God of Power!</p>
+      <a href="#membership" class="button">Join the Legion</a>
+    </div>
+  </section>
+
+  <section id="about" class="immersive-bg about-section">
+    <div class="container">
+      <h2>About Us</h2>
+      <p>Titan Fitness is not just a gym. It’s a sanctuary where only the strongest come to forge their power.<br> Our
+        mission is to provide a luxurious environment that inspires greatness and drives physical
+        transformation.</p>
+    </div>
+  </section>
+
+  <section id="why-us" class="immersive-bg why-us-section">
+    <div class="container">
+      <h2>Why Us?</h2>
+      <ul>
+        <li>State-of-the-art equipment designed for true gym warriors.</li>
+        <li>Luxurious locker rooms and spa-like recovery facilities.</li>
+        <li>Personalized training programs fit for demigods.</li>
+        <li>Exclusive membership to create a focused environment.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="membership" class="immersive-bg membership-section">
+    <div class="container">
+      <h2>Membership Plans</h2>
+      <div class="membership-cards-container">
+        <div class="membership-cards">
+          <div class="card">
+            <h3>Basic Membership</h3>
+            <p class="price">Rs. 800/month</p>
+            <ul>
+              <li>Access to gym equipment</li>
+              <li>Locker rooms access</li>
+            </ul>
+            <a href="login.html" class="button">Join Now</a>
+          </div>
+          <div class="card">
+            <h3>Standard Membership</h3>
+            <p class="price">Rs. 1000/month</p>
+            <ul>
+              <li>Basic Membership perks</li>
+              <li>Group fitness classes</li>
+            </ul>
+            <a href="login.html" class="button">Join Now</a>
+          </div>
+          <div class="card">
+            <h3>Premium Membership</h3>
+            <p class="price">Rs. 1200/month</p>
+            <ul>
+              <li>Standard Membership perks</li>
+              <li>Sports facilities access</li>
+              <li>Personal Trainer Session (1/month)</li>
+            </ul>
+            <a href="login.html" class="button">Join Now</a>
+          </div>
+          <div class="card">
+            <h3>Family Membership</h3>
+            <p class="price">Rs. 2400/month</p>
+            <ul>
+              <li>Premium Membership perks</li>
+              <li>Free child care services</li>
+              <li>Guest Passes (2/month)</li>
+            </ul>
+            <a href="login.html" class="button">Join Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#membership">Membership</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact Us</h4>
+            <p>Email: info@titanfitness.com</p>
+            <p>Phone: (123) 456-7890</p>
+            <p>
+                <a href="#home">Facebook</a> |
+                <a href="#home">Instagram</a> |
+                <a href="#home">Twitter</a>
+            </p>
+        </div>
+        <div class="footer-map">
+            <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;Find Us</h4>
+             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d921.4708480910961!2d88.40540646956956!3d22.5085577987211!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02736b6b4c1f37%3A0x4f81d2944a33e871!2s177%2C%20Hussainpur%20Main%20Rd%2C%20Madurdaha%2C%20Hussainpur%2C%20Kolkata%2C%20West%20Bengal%20700107!5e0!3m2!1sen!2sin!4v1746987229365!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 Titan Fitness. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger menu toggle
+    const menuToggle = document.getElementById('mobile-menu');
+    const navList = document.getElementById('nav-list');
+
+    if (menuToggle && navList) {
+      menuToggle.addEventListener('click', () => {
+        const isExpanded = navList.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', isExpanded);
+      });
+
+      // Close menu when a link is clicked
+      navList.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (navList.classList.contains('active')) {
+            navList.classList.remove('active');
+            menuToggle.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    }
+
+    // IntersectionObserver for card animations
+    const cards = document.querySelectorAll('.card');
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries, observerInstance) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+              entry.target.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+              const index = Array.from(cards).indexOf(entry.target);
+              entry.target.style.transitionDelay = `${index * 0.1}s`;
+              observerInstance.unobserve(entry.target); // Animate only once
+            }
+          });
+        },
+        { threshold: 0.1 } // Trigger when 10% of the card is visible
+      );
+      cards.forEach((card) => {
+        observer.observe(card);
+      });
+    } else {
+      // Fallback for older browsers: just show the cards
+      cards.forEach(card => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+    }
+
+    // Active link highlighting based on scroll position
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-list a');
+
+    function changeLinkState() {
+      let index = sections.length;
+      const headerHeight = document.querySelector('header') ? document.querySelector('header').offsetHeight : 0;
+
+      while(--index && window.scrollY + headerHeight + 50 < sections[index].offsetTop) {} // 50 is an offset
+
+      navLinks.forEach((link) => link.classList.remove('active-link'));
+      if(navLinks[index]) {
+        navLinks[index].classList.add('active-link');
+      }
+    }
+
+    changeLinkState(); // Initial call
+    window.addEventListener('scroll', changeLinkState);
+
+    // Removed video playback script
+    /*
+    window.onload = function() {
+        const heroVideo = document.getElementById('hero-video');
+        if (heroVideo) {
+            heroVideo.play().then(() => {
+                console.log('Video playback started.');
+            }).catch(error => {
+                console.log('Video autoplay prevented:', error);
+            });
+        }
+    };
+    */
+
+    // Chatbot script (kept from original)
+    window.embeddedChatbotConfig = {
+      chatbotId: "tSIeJsLDubFHkS0O4L40Q",
+      domain: "www.chatbase.co",
+      welcomeMessage: "नमस्ते! আপনাকে স্বাগতম! Hello! I can talk in English, हिंदी, और বাংলা. How can I help you today?",
+      primaryColor: "#e0ac1c",
+      defaultLanguage: "en",
+      enableLanguageSelector: true
+    };
+  </script>
+  <script src="https://www.chatbase.co/embed.min.js" chatbotId="tSIeJsLDubFHkS0O4L40Q" domain="www.chatbase.co" defer></script>
+</body>
+</html>

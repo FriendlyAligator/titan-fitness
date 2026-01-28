@@ -1,0 +1,437 @@
+/* Global Styles */
+    body {
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', Arial, sans-serif; /* Added Inter font and fallback */
+      background-color: #1a1a1a; /* Darker background for better contrast */
+      background-size: cover;
+      line-height: 1.6; /* Improved readability */
+      overflow-x: hidden; /* Prevent horizontal scroll */
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(22, 17, 17, 0.85); /* Slightly more opaque */
+      padding: 1rem 2rem; /* Adjusted padding */
+      position: sticky; /* Make header sticky */
+      top: 0;
+      left: 0;
+      width: 100%; /* Changed from calc(100% - 4rem) for full width */
+      box-sizing: border-box; /* Ensure padding is included in width calculation */
+      z-index: 1000; /* Base z-index for header */
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3); /* Added subtle shadow */
+    }
+
+    .logo {
+      color: gold;
+      font-size: 1.8rem; /* Slightly larger logo */
+      font-weight: bold;
+      text-transform: uppercase; /* Uppercase for style */
+      letter-spacing: 1px; /* Added letter spacing */
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list li {
+      margin: 0 1rem; /* Adjusted margin */
+    }
+
+    .nav-list a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1rem; /* Adjusted font size */
+      font-weight: 500; /* Medium weight */
+      padding: 0.5rem 0.75rem; /* Added padding for better touch targets */
+      border-radius: 6px; /* Rounded corners for links */
+      transition: color 0.3s ease, background-color 0.3s ease; /* Smooth transition */
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active-link { /* Style for active link */
+      color: #161111;
+      background-color: #d4af37;
+    }
+
+    /* Hamburger menu styles */
+    .menu-toggle {
+      display: none; /* Hidden by default, shown in media query */
+      flex-direction: column;
+      justify-content: space-around; /* Adjusted for better spacing */
+      width: 30px;
+      height: 21px; /* Adjusted height for 3px bars with 6px space */
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1002; /* Highest z-index to be on top of everything, including open menu */
+    }
+
+    .menu-toggle .bar {
+      width: 100%;
+      height: 3px;
+      background-color: #fff;
+      border-radius: 2px; /* Rounded bars */
+      transition: all 0.3s ease-in-out; /* Smoother transition */
+    }
+
+    .menu-toggle.active .bar:nth-child(1) {
+      transform: translateY(9px) rotate(45deg); /* Adjusted for new height */
+    }
+
+    .menu-toggle.active .bar:nth-child(2) {
+      opacity: 0;
+      transform: translateX(-20px); /* Slide out effect */
+    }
+
+    .menu-toggle.active .bar:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg); /* Adjusted for new height */
+    }
+
+    /* Container and other sections */
+    .container {
+      padding: 40px 20px; /* Responsive padding */
+      text-align: center;
+      max-width: 1200px; /* Max width for content */
+      margin-left: auto;
+      margin-right: auto;
+      box-sizing: border-box;
+    }
+
+    .immersive-bg {
+      min-height: 100vh; /* Use min-height to ensure content visibility */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; /* Keep if parallax effect is desired, can impact mobile performance */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: #fff;
+      padding: 20px; /* Add padding for content within sections */
+      box-sizing: border-box;
+    }
+
+    .hero {
+      /* Using placeholder image */
+      background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('greek7.jpg');
+    }
+    .hero h2{
+        font-size: 3rem; /* Larger heading */
+        margin-bottom: 0.5rem;
+    }
+    .hero p{
+        font-size: 1.25rem; /* Larger paragraph */
+        margin-bottom: 2rem;
+    }
+
+
+    .about-section {
+      /* Using placeholder image */
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('greek2.jpg');
+    }
+
+    .why-us-section {
+      /* Using placeholder image */
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Leonardo_Kino_XL_a_very_realistic_cinematic_and_very_muscular_0.jpg');
+    }
+    .why-us-section ul {
+        text-align: left;
+        display: inline-block; /* Center the list */
+        padding-left: 20px; /* Add some padding for custom bullet points */
+    }
+     .why-us-section li {
+        margin-bottom: 0.75rem; /* Space out list items */
+        font-size: 1.1rem;
+        position: relative;
+    }
+    /* Optional: custom bullet for "Why Us" list */
+    .why-us-section li::before {
+        content: "✔"; /* Example custom bullet */
+        color: #d4af37;
+        margin-right: 10px;
+        font-weight: bold;
+    }
+
+
+    .membership-section {
+      /* Using placeholder image */
+      background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('greek5.jpg');
+      padding-top: 60px; /* Adjusted padding */
+      padding-bottom: 60px; /* Added padding at bottom for spacing */
+    }
+
+    /* Container for centering the 2x2 grid */
+    .membership-cards-container {
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Align items in case of different heights, though stretch is default for grid */
+        width: 100%;
+    }
+
+    .membership-cards {
+      display: grid; /* Use grid layout for better control */
+      grid-template-columns: repeat(2, 1fr); /* Two columns */
+      gap: 30px; /* Space between the cards */
+      width: 100%; /* Make grid container take available width */
+      max-width: 700px; /* Max width for the 2x2 grid block */
+      margin-top: 20px; /* Added margin */
+    }
+
+    .card {
+        background-color: rgba(40, 40, 40, 0.6); /* Darker, more transparent base */
+        backdrop-filter: blur(10px); /* Increased blur */
+        border-radius: 12px;
+        padding: 25px;
+        box-sizing: border-box;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.15); /* Lighter border for definition */
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        color: #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03); /* Enhanced hover effect */
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35); /* Gold shadow on hover */
+    }
+
+    .price {
+      font-size: 1.8rem; /* Larger price */
+      color: #d4af37; /* Gold color for price */
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+    .card ul {
+        margin: 1rem 0;
+        padding-left: 0; /* Remove default padding if list-style is none */
+        flex-grow: 1; /* Allow the list to grow and push button down if card content is short */
+    }
+    .card li {
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+        color: #cccccc; /* Lighter text for list items */
+    }
+
+    .button { /* Unified button styles */
+      background-color: #d4af37;
+      color: #111; /* Darker text for better contrast on gold */
+      border: none;
+      padding: 12px 28px; /* Adjusted padding */
+      font-size: 1rem; /* Standardized font size */
+      cursor: pointer;
+      border-radius: 8px; /* More rounded corners */
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      display: inline-block; /* Ensure proper spacing and sizing */
+      text-transform: uppercase; /* Uppercase text */
+      letter-spacing: 0.5px; /* Slight letter spacing */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .card .button {
+        margin-top: auto; /* Pushes the button to the bottom of the flex container (.card) */
+    }
+
+
+    .button:hover {
+      background-color: #b5942e; /* Darker gold on hover */
+      transform: translateY(-2px); /* Slight lift on hover */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+
+    footer {
+      background: #111; /* Darker footer */
+      text-align: center;
+      padding: 1.5rem 1rem; /* Footer's own padding */
+      color: #aaa; /* Lighter gray for footer text */
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+    footer .container {
+        padding: 0;
+        max-width: 100%;
+    }
+    footer .footer p {
+        margin: 0;
+        color: #e0ac1c; /* Gold color for copyright text */
+    }
+
+
+    h1, h2, h3 {
+        margin-top: 0; /* Remove default top margin */
+        font-weight: 600; /* Semi-bold headings */
+    }
+
+    h2 {
+      font-size: 2.5rem; /* Adjusted size */
+      color: #d4af37;
+      margin-bottom: 1.5rem; /* Adjusted margin */
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h3 { /* Card titles */
+      margin-top: 0; /* Remove top margin from card titles for better spacing */
+      margin-bottom: 10px;
+      font-size: 1.5rem; /* Larger card titles */
+      color: #fff; /* Ensure card titles are white */
+    }
+
+    p {
+      font-weight: 400; /* Normal weight for paragraphs */
+      margin: 10px 0;
+      color: #e0e0e0; /* Lighter paragraph text */
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px); /* Increased slide distance */
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      opacity: 0; /* Start hidden for JS animation */
+      transform: translateY(40px);
+    }
+
+
+    /* Responsive styles */
+    @media (max-width: 768px) { /* Tablet and mobile breakpoint */
+      header {
+        padding: 1rem; /* Adjust header padding */
+        /* width: 100%; /* Already set globally and box-sizing handles padding */
+      }
+      .logo {
+        font-size: 1.5rem; /* Smaller logo for mobile */
+      }
+
+      .nav-list {
+        display: none; /* Hidden by default */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Position below header */
+        left: 0;
+        width: 100%; /* Full width of the viewport */
+        background-color: rgba(22, 17, 17, 0.98); /* Slightly more opaque for readability */
+        padding: 1rem 0;
+        z-index: 1001; /* Above header (1000), below menu-toggle (1002) */
+        border-top: 1px solid #d4af37; /* Gold border top */
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+      }
+
+      .nav-list.active {
+        display: flex; /* Show when active */
+      }
+
+      .nav-list li {
+        margin: 0; /* Remove horizontal margin */
+        width: 100%; /* Full width list items */
+      }
+
+      .nav-list a {
+        color: #fff;
+        font-size: 1.1rem; /* Slightly larger for easier tapping */
+        display: block;
+        padding: 1rem; /* Larger padding for touch targets */
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1); /* Separator */
+      }
+      .nav-list li:last-child a {
+          border-bottom: none; /* No border for last item */
+      }
+
+      .nav-list a:hover,
+      .nav-list a.active-link {
+          background-color: #d4af37;
+          color: #161111;
+      }
+
+      .menu-toggle {
+        display: flex; /* Show hamburger icon */
+      }
+
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .membership-cards {
+        grid-template-columns: 1fr; /* Single column for cards on smaller tablets/mobile */
+        max-width: 350px; /* Max width for single column layout to keep cards from being too wide */
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) { /* Smaller mobile devices */
+      header {
+        padding: 1rem 0.75rem; /* Further reduce padding */
+      }
+      .logo {
+        font-size: 1.3rem;
+      }
+      .container {
+        padding: 20px 15px;
+      }
+      .hero h2{
+        font-size: 1.8rem;
+      }
+      .hero p{
+        font-size: 1rem;
+      }
+      h2 {
+        font-size: 1.7rem;
+      }
+      .button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      .price {
+          font-size: 1.5rem;
+      }
+      .card h3 {
+          font-size: 1.3rem;
+      }
+      .membership-cards {
+        max-width: 90%; /* Allow it to be a bit wider relative to screen */
+      }
+    }
+
+    
