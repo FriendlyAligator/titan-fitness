@@ -70,27 +70,27 @@ This project combines **frontend (HTML, CSS)** with **backend technologies (PHP 
 ```
 titan-fitness-main/
 │
-├── Index.html              # Landing page
-├── login.html / login.php  # Authentication system
-├── forgot.html / forgot_password.php
-├── db_connect.php          # Database connection
+├── Index.html                                   # Landing page
+├── login.html / login.php                       # Authentication system
+├── forgot.html / forgot_password.php            # Authentication system
+├── db_connect.php                               # Database connection
 │
-├── *.html                  # Membership & feature pages
-├── Style1.css              # Styling
+├── *.html                                       # Membership & feature pages
+├── Style1.css                                   # Styling
 │
-├── chatbot.py              # Python chatbot
-├── CHATBOTFLASK.py         # Flask chatbot backend
-├── flaskfront.html         # Chatbot UI
+├── chatbot.py                                   # Python chatbot
+├── CHATBOTFLASK.py                              # Flask chatbot backend
+├── flaskfront.html                              # Chatbot UI
 │
-├── images/                 # Workout & UI images
-└── assets/                 # Media files
+├── images/                                      # Workout & UI images
+└── assets/                                      # Media files
 ```
 
 ---
 
 ## 🔑 Demo Credentials
 
-Use the following credentials to test the application:
+Use the following credentials to test the application at login:
 
 * **User ID:** Ruben Saha
 * **Password:** `$2y$10$yh0h0R7dnruxoUuFwpBuOef6lxBrfv5VYXbYtcnQs/2...`
